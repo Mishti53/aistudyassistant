@@ -2,6 +2,8 @@ import tkinter as tk
 from tkinter import messagebox
 import sqlite3
 import hashlib
+import sys
+import os
 
 
 DATABASE_NAME = "study_assistant.db"
@@ -59,11 +61,15 @@ def login_user():
                 "Login Successful",
                 f"Welcome, {user_name}!"
             )
+            root.destroy()
+            dashboard_path=os.path.join(
+                os.path.dirname(os.path.dirname(__file__)),
+                "dashboard",
+                "dashboard.py"
+                )
+            os.system(f'python "{dashboard_path}"')
 
-            print("User ID:", user_id)
-            print("User Name:", user_name)
-            print("User Email:", email)
-
+            
         # Login failed
         else:
 
